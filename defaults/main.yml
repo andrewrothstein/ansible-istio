@@ -1,6 +1,6 @@
 ---
 # defaults file for istio
-istio_ver: 1.31.1
+istio_ver: 1.31.2
 istio_os_map:
   Linux: linux
   Darwin: osx
@@ -1522,3 +1522,16 @@ istio_checksums:
     osx-arm64: sha256:e4ab5c1400d6cc07eeb83978b4febc89b22627fd1778cc1db9b8036c187f1b80
     # https://github.com/istio/istio/releases/download/1.31.1/istio-1.31.1-win.zip.sha256
     win: sha256:8c089a9bf8a7ead9be2d4921863e627152006eb8b0fbeb54ddc955b9aaafe4f5
+  '1.31.2':
+    # https://github.com/istio/istio/releases/download/1.31.2/istio-1.31.2-linux-amd64.tar.gz.sha256
+    linux-amd64: sha256:b3d58081fcffab9456f16b18e990d4dff8fc08b075259bbc0e82b512337a3575
+    # https://github.com/istio/istio/releases/download/1.31.2/istio-1.31.2-linux-arm64.tar.gz.sha256
+    linux-arm64: sha256:4b940d4e0e2db300212bce19fff0ba66d53924ba5f0b8cc87096340f830861c0
+    # https://github.com/istio/istio/releases/download/1.31.2/istio-1.31.2-linux-armv7.tar.gz.sha256
+    linux-armv7: sha256:adb7ce2874ca359c5bb0361cd7c51fc5f33ce9ef46c808934a35a387c90f4d30
+    # https://github.com/istio/istio/releases/download/1.31.2/istio-1.31.2-osx.tar.gz.sha256
+    osx: sha256:b8e4f7bcbb6c5f5ad3e97cc288c511bac5a28a8d67cec9abc6aeacfd12fb3d8b
+    # https://github.com/istio/istio/releases/download/1.31.2/istio-1.31.2-osx-arm64.tar.gz.sha256
+    osx-arm64: sha256:c02f9390ff8300b550c7b13230feae80adebe31aa7136f2930a1918502c626d3
+    # https://github.com/istio/istio/releases/download/1.31.2/istio-1.31.2-win.zip.sha256
+    win: sha256:b2b212224f2285a1d7758d991da5ef3c9d848bda77dbb3ff4db8bee9cd694ffb
