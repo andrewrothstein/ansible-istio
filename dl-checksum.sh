@@ -23,4 +23,4 @@ dl_ver() {
     dl $ver win zip
 }
 
-dl_ver ${1:-1.31.2}
+dl_ver ${1:-1.31.3}
