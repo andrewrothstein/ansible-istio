@@ -8,8 +8,15 @@ dl()
     local os=$2
     local archive=$3
     local url=$MIRROR/$ver/istio-${ver}-${os}.${archive}.sha256
-    printf "    # %s\n" $url
-    printf "    %s: sha256:%s\n" $os $(curl -sSLf $url | awk '{print $1}')
+    local sum
+    sum=$(curl -fsSL --proto '=https' --tlsv1.2 "$url" | awk '{print $1}')
+    if ! printf '%s' "$sum" | grep -Eq '^[0-9a-f]{64}$'
+    then
+        echo "bad or missing checksum from $url: '$sum'" >&2
+        exit 1
+    fi
+    printf "    # %s\n" "$url"
+    printf "    %s: sha256:%s\n" "$os" "$sum"
 }
 
 dl_ver() {
@@ -23,4 +30,6 @@ dl_ver() {
     dl $ver win zip
 }
 
-dl_ver ${1:-1.31.3}
+for v in "${@:-1.32.0}"; do
+    dl_ver "$v"
+done
