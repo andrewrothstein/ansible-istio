@@ -1,18 +1,23 @@
 #!/usr/bin/env sh
 set -e
 MIRROR=https://github.com/istio/istio/releases/download
+DIR=$(mktemp -d)
+trap 'rm -rf "$DIR"' EXIT
 
 dl()
 {
     local ver="$1"
     local os="$2"
     local archive="$3"
-    local url="$MIRROR/$ver/istio-${ver}-${os}.${archive}.sha256"
+    local file="istio-${ver}-${os}.${archive}"
+    local url="$MIRROR/$ver/${file}.sha256"
+    local lsum="$DIR/${file}.sha256"
     local sum
-    sum=$(curl -fsSL --proto '=https' --tlsv1.2 "$url" | awk '{print $1}')
-    if ! printf '%s' "$sum" | grep -Eq '^[0-9a-f]{64}$'
+    curl -fsSL --proto '=https' --tlsv1.2 -o "$lsum" "$url"
+    sum=$(awk -v f="$file" '$2 == f || $2 == "*" f {print $1}' "$lsum")
+    if ! printf '%s' "$sum" | grep -Eqx '[0-9a-f]{64}'
     then
-        echo "bad or missing checksum from $url: '$sum'" >&2
+        echo "bad or missing checksum for $file in $url: '$sum'" >&2
         exit 1
     fi
     printf "    # %s\n" "$url"
@@ -30,6 +35,6 @@ dl_ver() {
     dl "$ver" win zip
 }
 
-for v in "${@:-1.32.1}"; do
+for v in "${@:-1.32.2}"; do
     dl_ver "$v"
 done
